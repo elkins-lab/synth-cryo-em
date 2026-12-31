@@ -9,4 +9,11 @@ try:
 except PackageNotFoundError:
     __version__ = "unknown"
 
-from .core import apply_ctf, compute_ccc, generate_density_map, save_mrc
+from .core import (
+    add_noise,
+    apply_ctf,
+    compute_ccc,
+    generate_density_map,
+    molecular_mask,
+    save_mrc,
+)

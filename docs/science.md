@@ -12,7 +12,7 @@ $$B \approx 8 d^2$$
 This ensures that the information content is significantly attenuated beyond the target resolution. When `--no-bfactors` (default) is used, a global blur is applied to all atoms using this relationship.
 
 ### Local Resolution
-When `--bfactors` is enabled, the atomic B-factors from the input PDB/CIF file are used directly. This allows for simulating "local resolution" effects where flexible regions of a protein appear more blurred than the rigid core.
+When `--bfactors` is enabled, the atomic B-factors from the input PDB/CIF file, including anisotropic ones, are added to the global resolution blur: $B_{total} = B_{atom} + 8 d^2$. This allows for simulating "local resolution" effects where flexible regions of a protein appear more blurred than the rigid core.
 
 ## Contrast Transfer Function (CTF)
 
@@ -27,9 +27,17 @@ The resulting CTF is:
 $$CTF(k) = -(\sqrt{1-w^2} \sin(\chi(k)) + w \cos(\chi(k)))$$
 where $w$ is the amplitude contrast.
 
+A microscope applies the CTF to 2D projections of the specimen. `synth-cryo-em` applies it to the 3D map, which is an approximation and does not replace simulating particle images.
+
 ### Envelope Function
 An optional envelope function can be applied to simulate spatial and temporal incoherence:
 $$E(k) = e^{-B_{env} k^2 / 4}$$
+
+## Noise
+
+White Gaussian noise is added to the whole box. The signal-to-noise ratio is defined within the molecule, so it does not depend on the amount of empty padding:
+$$SNR = \frac{\langle M^2 \rangle_{mask}}{\sigma_{noise}^2}$$
+The mask contains the densest voxels that together hold 95% of the total density, measured before the CTF is applied.
 
 ## Validation Metrics
 

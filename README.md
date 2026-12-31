@@ -1,13 +1,15 @@
 # synth-cryo-em
 
 [![PyPI version](https://img.shields.io/pypi/v/synth-cryo-em.svg)](https://pypi.org/project/synth-cryo-em/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-cryo-em/blob/main/notebooks/quickstart_cryo_em.ipynb)
+[![Documentation](https://img.shields.io/badge/docs-latest-blue)](https://elkins-lab.github.io/synth-cryo-em/)
+[![Tests](https://github.com/elkins-lab/synth-cryo-em/actions/workflows/test.yml/badge.svg)](https://github.com/elkins-lab/synth-cryo-em/actions/workflows/test.yml)
+[![Downloads](https://static.pepy.tech/badge/synth-cryo-em)](https://pepy.tech/project/synth-cryo-em)
 [![Python versions](https://img.shields.io/pypi/pyversions/synth-cryo-em)](https://pypi.org/project/synth-cryo-em/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://github.com/elkins-lab/synth-cryo-em/actions/workflows/test.yml/badge.svg)](https://github.com/elkins-lab/synth-cryo-em/actions/workflows/test.yml)
-[![Documentation](https://img.shields.io/badge/docs-latest-blue)](https://elkins-lab.github.io/synth-cryo-em/)
+[![codecov](https://codecov.io/gh/elkins-lab/synth-cryo-em/branch/main/graph/badge.svg)](https://codecov.io/gh/elkins-lab/synth-cryo-em)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://img.shields.io/badge/type%20checked-mypy-blue)](https://mypy-lang.org/)
-[![codecov](https://codecov.io/gh/elkins-lab/synth-cryo-em/branch/main/graph/badge.svg)](https://codecov.io/gh/elkins-lab/synth-cryo-em)
 
 A lightweight Pythonic utility to convert atomic models (PDB/CIF) into synthetic 3D Cryo-EM maps with realistic noise, CTF effects and varying resolutions.
 

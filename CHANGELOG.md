@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The electron wavelength used a rounded constant, about 0.03% too small.
 - Python 3.9 and 3.10 were not covered by CI, and the package failed to import on 3.9.
   Python 3.11 or later is now required.
+- NumPy 2.3.2 or later is now required on Python 3.14. Older versions do not support it and
+  can silently overwrite arrays, which gave wrong correlations.
 
 ### Changed
 - `save_mrc` takes `axis_order`, which defaults to `"xyz"` (Gemmi grids). Pass

@@ -26,6 +26,8 @@ classifiers = [
 
 dependencies = [
     "numpy",
+    # Older NumPy can overwrite named arrays in place on Python 3.14, giving wrong results
+    "numpy>=2.3.2; python_version >= '3.14'",
     "mrcfile",
     "gemmi",
     "scipy",

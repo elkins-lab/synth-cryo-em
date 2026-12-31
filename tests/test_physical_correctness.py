@@ -215,3 +215,14 @@ def test_validate_rejects_bad_voxel_sizes(
 def test_ccc_known_value() -> None:
     a = np.array([[[1.0, 2.0, 3.0]]])
     assert compute_ccc(a, np.array([[[1.0, 3.0, 2.0]]])) == pytest.approx(0.5)
+
+
+def test_large_maps_are_not_overwritten() -> None:
+    """NumPy before 2.3.2 on Python 3.14 reuses named arrays over 256 KiB as scratch space."""
+    rng = np.random.default_rng(0)
+    a, b = rng.random((48, 48, 48)), rng.random((48, 48, 48))
+    a_before, b_before = a.copy(), b.copy()
+    assert abs(compute_ccc(a, b)) < 0.05
+    apply_ctf(a, (1.0, 1.0, 1.0))
+    np.testing.assert_array_equal(a, a_before)
+    np.testing.assert_array_equal(b, b_before)

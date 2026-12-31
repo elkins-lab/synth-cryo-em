@@ -14,6 +14,10 @@
 
 A lightweight Pythonic utility to convert atomic models (PDB/CIF) into synthetic 3D Cryo-EM maps with realistic noise, CTF effects and varying resolutions.
 
+![Myoglobin drawn four ways: the atomic model, a 3 Å map, an 8 Å map and a 3 Å map with noise](https://raw.githubusercontent.com/elkins-lab/synth-cryo-em/main/docs/images/myoglobin_maps.png)
+
+*Myoglobin ([PDB 1MBN](https://www.rcsb.org/structure/1MBN)) and three maps made from it with synth-cryo-em.*
+
 ## 🌟 Features
 - **Voxelize** atomic models with accurate resolution simulation.
 - **Simulate Physics:** Apply Contrast Transfer Functions (CTF) and envelope functions.

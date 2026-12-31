@@ -1,6 +1,7 @@
 """Validation of a synthetic map against an experimental one (6K7V / EMD-9943, 3.7 A)."""
 
 import gzip
+import http.client
 import os
 import time
 import urllib.request
@@ -23,7 +24,7 @@ def download(url: str) -> bytes:
         try:
             with urllib.request.urlopen(url, timeout=60) as response:
                 return bytes(response.read())
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:  # includes truncated downloads
             error = e
             time.sleep(attempt)
     message = f"Could not download {url}: {error}"

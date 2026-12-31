@@ -90,6 +90,6 @@ MIT License — see [LICENSE](LICENSE) for details.
   title   = {synth-cryo-em: Synthetic cryo-EM map generation from atomic models},
   year    = {2026},
   url     = {https://github.com/elkins-lab/synth-cryo-em},
-  version = {0.1.4}
+  version = {0.2.0}
 }
 ```

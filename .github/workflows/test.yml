@@ -35,6 +35,9 @@ jobs:
           numpy-version: "1.26.4"
         - python-version: "3.14"
           numpy-version: "1.26.4"
+        # NumPy before 2.3.2 does not support Python 3.14 and corrupts arrays there
+        - python-version: "3.14"
+          numpy-version: "2.2.6"
 
         - os: windows-latest
           python-version: '3.14'
@@ -76,6 +79,9 @@ jobs:
         ruff check src/
 
     - name: Run tests
+      env:
+        # Fail instead of skipping the EMDB comparison on one job if its download fails
+        SYNTH_CRYO_EM_REQUIRE_NETWORK: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12' && '1' || '' }}
       run: |
         pytest -v --cov=synth_cryo_em --cov-report=xml
 

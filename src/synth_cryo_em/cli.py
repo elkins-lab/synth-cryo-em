@@ -1,8 +1,7 @@
 import click
 import numpy as np
-from synth_core import add_gaussian_noise
 
-from .core import apply_ctf, generate_density_map, save_mrc
+from .core import add_noise, apply_ctf, generate_density_map, molecular_mask, save_mrc
 
 
 @click.command()
@@ -10,13 +9,13 @@ from .core import apply_ctf, generate_density_map, save_mrc
 @click.argument("output_path", type=click.Path())
 @click.option("--resolution", "-r", default=4.0, help="Resolution in Angstroms")
 @click.option("--spacing", "-s", default=None, type=float, help="Grid spacing in Angstroms")
-@click.option("--snr", default=None, type=float, help="Signal-to-noise ratio")
+@click.option("--snr", default=None, type=float, help="Signal-to-noise ratio within the molecule")
 @click.option("--defocus", default=2.0, help="Defocus in micrometers")
 @click.option("--voltage", default=300.0, help="Acceleration voltage in kV")
 @click.option("--cs", default=2.7, help="Spherical aberration in mm")
 @click.option("--bfactor", default=0.0, help="Envelope B-factor")
 @click.option(
-    "--bfactors/--no-bfactors", default=False, help="Use atomic B-factors for local resolution"
+    "--bfactors/--no-bfactors", default=False, help="Add atomic B-factors to the resolution blur"
 )
 @click.option("--apply-physics/--no-physics", default=False, help="Apply CTF effects")
 def main(
@@ -47,6 +46,9 @@ def main(
 
         data = np.array(grid, copy=True)
 
+        # The mask comes from the clean density, before the CTF spreads the signal
+        mask = molecular_mask(data) if snr is not None else None
+
         # Voxel size is from the unit cell
         uc = grid.unit_cell
         vox_size = (uc.a / grid.nu, uc.b / grid.nv, uc.c / grid.nw)
@@ -59,9 +61,9 @@ def main(
                 data, vox_size, defoc=defocus, cs=cs, voltage=voltage, b_factor=bfactor
             )
 
-        if snr is not None:
+        if snr is not None and mask is not None:
             click.echo(f"Adding Gaussian noise (SNR={snr})...")
-            data = add_gaussian_noise(data, snr)
+            data = add_noise(data, snr, mask)
 
         save_mrc(data, output_path, origin=origin, spacing=vox_size)
         click.echo(f"Saved synthetic map to {output_path}")

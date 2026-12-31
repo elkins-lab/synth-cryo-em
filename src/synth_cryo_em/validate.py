@@ -49,7 +49,23 @@ def main(map1_path: str, map2_path: str, output: str | None) -> None:
         with mrcfile.open(map1_path) as m1, mrcfile.open(map2_path) as m2:
             data1 = m1.data
             data2 = m2.data
-            voxel_size = (m1.voxel_size.z, m1.voxel_size.y, m1.voxel_size.x)
+            voxel_size = (
+                float(m1.voxel_size.z),
+                float(m1.voxel_size.y),
+                float(m1.voxel_size.x),
+            )
+            voxel_size2 = (
+                float(m2.voxel_size.z),
+                float(m2.voxel_size.y),
+                float(m2.voxel_size.x),
+            )
+
+        if min(voxel_size + voxel_size2) <= 0:
+            raise ValueError("Both maps must have a positive voxel size in their headers")
+        if not np.allclose(voxel_size, voxel_size2, rtol=1e-3, atol=0):
+            raise ValueError(
+                f"Maps have different voxel sizes (z, y, x): {voxel_size} vs {voxel_size2}"
+            )
 
         ccc = compute_ccc(data1, data2)
         freqs, fsc = compute_fsc(data1, data2, voxel_size)

@@ -1,99 +1,67 @@
+"""Validation of a synthetic map against an experimental one (6K7V / EMD-9943, 3.7 A)."""
+
 import gzip
+import http.client
 import os
-import shutil
-import unittest
+import time
 import urllib.request
+from pathlib import Path
 
 import mrcfile
 import numpy as np
+import pytest
+from scipy.ndimage import map_coordinates
 
-from synth_cryo_em.core import generate_density_map
+from synth_cryo_em.core import compute_ccc, generate_density_map, save_mrc
 
-
-class TestRealDataValidation(unittest.TestCase):
-    """
-    Validation against real empirical data from PDB and EMDB.
-    """
-
-    pdb_id: str
-    emdb_id: str
-    pdb_path: str | None
-    mrc_gz_path: str | None
-    mrc_path: str | None
-
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.pdb_id = "6k7v"
-        cls.emdb_id = "9943"
-        cls.pdb_path = f"{cls.pdb_id}.pdb"
-        cls.mrc_gz_path = f"emd_{cls.emdb_id}.map.gz"
-        cls.mrc_path = f"emd_{cls.emdb_id}.map"
-
-        # Download PDB
-        if not os.path.exists(cls.pdb_path):
-            url = f"https://files.rcsb.org/download/{cls.pdb_id}.pdb"
-            try:
-                urllib.request.urlretrieve(url, cls.pdb_path)
-            except Exception as e:
-                print(f"Failed to download PDB: {e}")
-                cls.pdb_path = None
-
-        # Download EMDB map
-        if not os.path.exists(cls.mrc_path):
-            url = f"https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-{cls.emdb_id}/map/emd_{cls.emdb_id}.map.gz"
-            try:
-                urllib.request.urlretrieve(url, cls.mrc_gz_path)
-                with gzip.open(cls.mrc_gz_path, "rb") as f_in:
-                    with open(cls.mrc_path, "wb") as f_out:
-                        shutil.copyfileobj(f_in, f_out)
-            except Exception as e:
-                print(f"Failed to download/extract EMDB map: {e}")
-                cls.mrc_path = None
-
-    @classmethod
-    def tearDownClass(cls) -> None:
-        for p in [cls.pdb_path, cls.mrc_gz_path, cls.mrc_path]:
-            if p and os.path.exists(p):
-                # We might want to keep them for faster debugging,
-                # but for CI/tests we should clean up.
-                os.remove(p)
-
-    def test_emd_9943_correlation(self) -> None:
-        """
-        Compare synthetic map from 6K7V with experimental map EMD-9943.
-        """
-        if not self.pdb_path or not self.mrc_path:
-            self.skipTest("Data not available")
-
-        # Load experimental map to get its parameters
-        with mrcfile.open(self.mrc_path) as mrc:
-            exp_data = mrc.data.copy()
-            vox_size = mrc.voxel_size
-            _origin = (mrc.header.origin.x, mrc.header.origin.y, mrc.header.origin.z)
-            spacing = vox_size.x  # Assuming cubic voxels
-
-        # The experimental map has a specific resolution (3.7 A)
-        res = 3.7
-
-        # Generate synthetic map matching experimental grid as much as possible
-        # Note: we need to handle the origin and grid size to match exactly.
-        # For now, let's just check if we can get a decent correlation.
-
-        # We'll use our generator with the same spacing
-        grid, gen_origin = generate_density_map(self.pdb_path, resolution=res, grid_spacing=spacing)
-        gen_data = np.array(grid, copy=True)
-
-        # Since shapes might differ (generator adds margins), we'll just check
-        # if the code runs and reports a non-zero correlation.
-        # A full structural alignment would be needed for a perfect CCC.
-
-        self.assertGreater(np.sum(gen_data), 0)
-        self.assertEqual(len(gen_data.shape), 3)
-
-        # In a real functional test, we would resample/align them.
-        # Here we at least validate the tool can process real PDBs.
-        print(f"Generated map shape: {gen_data.shape}, Experimental: {exp_data.shape}")
+PDB_URL = "https://files.rcsb.org/download/6k7v.pdb"
+MAP_URL = "https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-9943/map/emd_9943.map.gz"
 
 
-if __name__ == "__main__":
-    unittest.main()
+def download(url: str) -> bytes:
+    """Fetch a URL, skipping when offline unless SYNTH_CRYO_EM_REQUIRE_NETWORK is set."""
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                return bytes(response.read())
+        except (OSError, http.client.HTTPException) as e:  # includes truncated downloads
+            error = e
+            time.sleep(attempt)
+    message = f"Could not download {url}: {error}"
+    if os.environ.get("SYNTH_CRYO_EM_REQUIRE_NETWORK"):
+        pytest.fail(message)
+    pytest.skip(message)
+
+
+def test_synthetic_map_matches_experimental_map(tmp_path: Path) -> None:
+    pdb = tmp_path / "6k7v.pdb"
+    pdb.write_bytes(download(PDB_URL))
+    exp_path = tmp_path / "exp.map"
+    exp_path.write_bytes(gzip.decompress(download(MAP_URL)))
+
+    with mrcfile.open(exp_path) as mrc:
+        exp = mrc.data.copy()
+        exp_voxel = np.array([mrc.voxel_size[c] for c in "xyz"])
+        exp_start = np.array([mrc.header[f"n{c}start"] for c in "xyz"])
+
+    grid, origin = generate_density_map(str(pdb), 3.7, grid_spacing=float(exp_voxel[0]))
+    uc = grid.unit_cell
+    voxel = (uc.a / grid.nu, uc.b / grid.nv, uc.c / grid.nw)
+    syn_path = tmp_path / "syn.mrc"
+    save_mrc(np.array(grid), str(syn_path), origin=origin, spacing=voxel)
+
+    # Resample the experimental map at the synthetic voxels, located via the saved header
+    with mrcfile.open(syn_path) as mrc:
+        syn = mrc.data.copy()
+        syn_origin = np.array([mrc.header.origin[c] for c in "xyz"])
+        syn_voxel = np.array([mrc.voxel_size[c] for c in "xyz"])
+    z, y, x = np.indices(syn.shape)
+    index = [
+        (i * syn_voxel[a] + syn_origin[a]) / exp_voxel[a] - exp_start[a]
+        for a, i in enumerate((x, y, z))
+    ]
+    resampled = map_coordinates(exp, index[::-1], order=1, cval=0.0)
+
+    # About 0.61 when aligned, 0.27 when mirrored or with x and z swapped
+    assert compute_ccc(syn, resampled) > 0.5
+    assert compute_ccc(syn[:, :, ::-1], resampled) < 0.4

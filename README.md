@@ -23,6 +23,9 @@ A lightweight Pythonic utility to convert atomic models (PDB/CIF) into synthetic
 ```bash
 pip install synth-cryo-em
 ```
+Requires Python 3.11 or later.
+
+> **Upgrading from 0.1.3 or earlier?** Those versions saved maps with the X and Z axes swapped. Please regenerate them.
 
 ### Basic Generation
 ```bash
@@ -87,6 +90,6 @@ MIT License — see [LICENSE](LICENSE) for details.
   title   = {synth-cryo-em: Synthetic cryo-EM map generation from atomic models},
   year    = {2026},
   url     = {https://github.com/elkins-lab/synth-cryo-em},
-  version = {0.1.3}
+  version = {0.1.4}
 }
 ```

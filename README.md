@@ -1,6 +1,7 @@
 # synth-cryo-em
 
 [![PyPI version](https://img.shields.io/pypi/v/synth-cryo-em.svg)](https://pypi.org/project/synth-cryo-em/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21075372-blue)](https://doi.org/10.5281/zenodo.21075372)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-cryo-em/blob/main/notebooks/quickstart_cryo_em.ipynb)
 [![Documentation](https://img.shields.io/badge/docs-latest-blue)](https://elkins-lab.github.io/synth-cryo-em/)
 [![Tests](https://github.com/elkins-lab/synth-cryo-em/actions/workflows/test.yml/badge.svg)](https://github.com/elkins-lab/synth-cryo-em/actions/workflows/test.yml)
@@ -92,6 +93,9 @@ MIT License — see [LICENSE](LICENSE) for details.
   title   = {synth-cryo-em: Synthetic cryo-EM map generation from atomic models},
   year    = {2026},
   url     = {https://github.com/elkins-lab/synth-cryo-em},
-  version = {0.2.0}
+  version = {0.2.0},
+  doi     = {10.5281/zenodo.21075372}
 }
 ```
+
+This DOI covers all versions and points to the latest. To cite the exact version you used, choose it on the [Zenodo page](https://doi.org/10.5281/zenodo.21075372).

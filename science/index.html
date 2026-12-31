@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -48,7 +48,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -339,6 +339,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#validation-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -506,6 +517,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#validation-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -570,7 +592,7 @@
 $<span class="arithmatex">\(B \approx 8 d^2\)</span>$
 This ensures that the information content is significantly attenuated beyond the target resolution. When <code>--no-bfactors</code> (default) is used, a global blur is applied to all atoms using this relationship.</p>
 <h3 id="local-resolution">Local Resolution</h3>
-<p>When <code>--bfactors</code> is enabled, the atomic B-factors from the input PDB/CIF file are used directly. This allows for simulating "local resolution" effects where flexible regions of a protein appear more blurred than the rigid core.</p>
+<p>When <code>--bfactors</code> is enabled, the atomic B-factors from the input PDB/CIF file, including anisotropic ones, are added to the global resolution blur: <span class="arithmatex">\(B_{total} = B_{atom} + 8 d^2\)</span>. This allows for simulating "local resolution" effects where flexible regions of a protein appear more blurred than the rigid core.</p>
 <h2 id="contrast-transfer-function-ctf">Contrast Transfer Function (CTF)</h2>
 <p>The simulation of the microscope's optics follows the standard phase-contrast model. The phase shift <span class="arithmatex">\(\chi(k)\)</span> at spatial frequency <span class="arithmatex">\(k\)</span> is given by:
 $<span class="arithmatex">\(\chi(k) = \pi \lambda k^2 (\Delta f - 0.5 \lambda^2 k^2 C_s)\)</span>$
@@ -581,9 +603,14 @@ where:
 <p>The resulting CTF is:
 $<span class="arithmatex">\(CTF(k) = -(\sqrt{1-w^2} \sin(\chi(k)) + w \cos(\chi(k)))\)</span>$
 where <span class="arithmatex">\(w\)</span> is the amplitude contrast.</p>
+<p>A microscope applies the CTF to 2D projections of the specimen. <code>synth-cryo-em</code> applies it to the 3D map, which is an approximation and does not replace simulating particle images.</p>
 <h3 id="envelope-function">Envelope Function</h3>
 <p>An optional envelope function can be applied to simulate spatial and temporal incoherence:
 $<span class="arithmatex">\(E(k) = e^{-B_{env} k^2 / 4}\)</span>$</p>
+<h2 id="noise">Noise</h2>
+<p>White Gaussian noise is added to the whole box. The signal-to-noise ratio is defined within the molecule, so it does not depend on the amount of empty padding:
+$<span class="arithmatex">\(SNR = \frac{\langle M^2 \rangle_{mask}}{\sigma_{noise}^2}\)</span>$
+The mask contains the densest voxels that together hold 95% of the total density, measured before the CTF is applied.</p>
 <h2 id="validation-metrics">Validation Metrics</h2>
 <h3 id="fourier-shell-correlation-fsc">Fourier Shell Correlation (FSC)</h3>
 <p>FSC measures the normalized cross-correlation between two 3D maps in shells of constant spatial frequency. It is the standard tool for assessing resolution in Cryo-EM.
@@ -640,10 +667,10 @@ $<span class="arithmatex">\(CCC = \frac{\sum (M_1 - \bar{M_1})(M_2 - \bar{M_2})}
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

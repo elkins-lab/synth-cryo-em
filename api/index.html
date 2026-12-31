@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -46,7 +46,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -309,6 +309,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#synth_cryo_em.core.add_noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_noise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#synth_cryo_em.core.apply_ctf" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -335,6 +346,17 @@
     <span class="md-ellipsis">
       
         generate_density_map
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synth_cryo_em.core.molecular_mask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        molecular_mask
       
     </span>
   </a>
@@ -471,6 +493,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#synth_cryo_em.core.add_noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_noise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#synth_cryo_em.core.apply_ctf" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -497,6 +530,17 @@
     <span class="md-ellipsis">
       
         generate_density_map
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synth_cryo_em.core.molecular_mask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        molecular_mask
       
     </span>
   </a>
@@ -642,15 +686,17 @@
 <div class="doc doc-object doc-function">
 
 
-<h3 id="synth_cryo_em.core.apply_ctf" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">apply_ctf</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">voxel_size</span><span class="p">,</span> <span class="n">defoc</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">cs</span><span class="o">=</span><span class="mf">2.7</span><span class="p">,</span> <span class="n">voltage</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">amplitude_contrast</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">b_factor</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span></code>
+<h3 id="synth_cryo_em.core.add_noise" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">add_noise</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">snr</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 </h3>
 
 
     <div class="doc doc-contents ">
 
-        <p>Apply a simple Contrast Transfer Function (CTF) to the 3D data.</p>
+        <p>Add white Gaussian noise at an SNR defined inside a molecular mask.</p>
+<p>SNR is the mean squared signal within the mask divided by the noise variance. Noise is
+added to the whole box.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -669,7 +715,196 @@
                 <code>data</code>
             </td>
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The input 3D map.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>snr</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Signal-to-noise ratio. Must be positive.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mask</code>
+            </td>
+            <td>
+                  <code>ndarray</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Boolean mask of the molecule, e.g. from <code>molecular_mask</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>rng</code>
+            </td>
+            <td>
+                  <code>Generator</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Random generator, for reproducible noise.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>numpy.ndarray: The noisy map.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/synth_cryo_em/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_noise</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span>
+    <span class="n">snr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">],</span>
+    <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Add white Gaussian noise at an SNR defined inside a molecular mask.</span>
+
+<span class="sd">    SNR is the mean squared signal within the mask divided by the noise variance. Noise is</span>
+<span class="sd">    added to the whole box.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data (numpy.ndarray): The input 3D map.</span>
+<span class="sd">        snr (float): Signal-to-noise ratio. Must be positive.</span>
+<span class="sd">        mask (numpy.ndarray): Boolean mask of the molecule, e.g. from `molecular_mask`.</span>
+<span class="sd">        rng (numpy.random.Generator, optional): Random generator, for reproducible noise.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        numpy.ndarray: The noisy map.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">snr</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SNR must be positive, got </span><span class="si">{</span><span class="n">snr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mask and map have different shapes: </span><span class="si">{</span><span class="n">mask</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Mask is empty"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rng</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
+    <span class="n">signal</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">sigma</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">signal</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">snr</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">signal</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="synth_cryo_em.core.apply_ctf" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">apply_ctf</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">voxel_size</span><span class="p">,</span> <span class="n">defoc</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">cs</span><span class="o">=</span><span class="mf">2.7</span><span class="p">,</span> <span class="n">voltage</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">amplitude_contrast</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">b_factor</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Apply a simple Contrast Transfer Function (CTF) to the 3D data.</p>
+<p>A microscope applies the CTF to 2D projections. Applying it to a 3D map, as done
+here, is an approximation.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -689,7 +924,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Voxel size in Angstroms (x, y, z).</p>
+                <p>Voxel size in Angstroms along each array axis, in array order.</p>
               </div>
             </td>
             <td>
@@ -805,10 +1040,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/synth_cryo_em/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">112</span>
-<span class="normal">113</span>
-<span class="normal">114</span>
-<span class="normal">115</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">115</span>
 <span class="normal">116</span>
 <span class="normal">117</span>
 <span class="normal">118</span>
@@ -864,7 +1096,13 @@
 <span class="normal">168</span>
 <span class="normal">169</span>
 <span class="normal">170</span>
-<span class="normal">171</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_ctf</span><span class="p">(</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_ctf</span><span class="p">(</span>
     <span class="n">data</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
     <span class="n">voxel_size</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="n">defoc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
@@ -873,12 +1111,15 @@
     <span class="n">amplitude_contrast</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
     <span class="n">b_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Apply a simple Contrast Transfer Function (CTF) to the 3D data.</span>
+
+<span class="sd">    A microscope applies the CTF to 2D projections. Applying it to a 3D map, as done</span>
+<span class="sd">    here, is an approximation.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data (numpy.ndarray): The input 3D density map.</span>
-<span class="sd">        voxel_size (tuple): Voxel size in Angstroms (x, y, z).</span>
+<span class="sd">        voxel_size (tuple): Voxel size in Angstroms along each array axis, in array order.</span>
 <span class="sd">        defoc (float, optional): Defocus in micrometers. Defaults to 2.0.</span>
 <span class="sd">        cs (float, optional): Spherical aberration in mm. Defaults to 2.7.</span>
 <span class="sd">        voltage (float, optional): Acceleration voltage in kV. Defaults to 300.</span>
@@ -887,26 +1128,26 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The CTF-corrupted 3D density map.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">v</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">voxel_size</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Voxel size dimensions must be positive, got </span><span class="si">{</span><span class="n">voxel_size</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Voxel size dimensions must be positive, got </span><span class="si">{</span><span class="n">voxel_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">voltage</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Voltage must be positive, got </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Voltage must be positive, got </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">amplitude_contrast</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Amplitude contrast must be between -1 and 1, got </span><span class="si">{</span><span class="n">amplitude_contrast</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Amplitude contrast must be between -1 and 1, got </span><span class="si">{</span><span class="n">amplitude_contrast</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Constants</span>
-    <span class="n">wl</span> <span class="o">=</span> <span class="mf">12.26</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">voltage</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">+</span> <span class="mf">0.9784</span> <span class="o">*</span> <span class="n">voltage</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># wavelength in Angstroms</span>
+    <span class="n">wl</span> <span class="o">=</span> <span class="mf">12.2643</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">voltage</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">+</span> <span class="mf">0.97845</span> <span class="o">*</span> <span class="n">voltage</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># wavelength in Angstroms</span>
     <span class="n">cs_a</span> <span class="o">=</span> <span class="n">cs</span> <span class="o">*</span> <span class="mf">1e7</span>  <span class="c1"># cs in Angstroms</span>
     <span class="n">defoc_a</span> <span class="o">=</span> <span class="n">defoc</span> <span class="o">*</span> <span class="mi">10000</span>  <span class="c1"># defocus in Angstroms</span>
 
+    <span class="c1"># Array axes may be in any order as long as voxel_size matches them</span>
     <span class="n">nz</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span>
-    <span class="c1"># Frequencies</span>
     <span class="n">kz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftfreq</span><span class="p">(</span><span class="n">nz</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">voxel_size</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">ky</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftfreq</span><span class="p">(</span><span class="n">ny</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">voxel_size</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
     <span class="n">kx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftfreq</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">voxel_size</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
 
-    <span class="n">Kz</span><span class="p">,</span> <span class="n">Ky</span><span class="p">,</span> <span class="n">Kx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">kz</span><span class="p">,</span> <span class="n">ky</span><span class="p">,</span> <span class="n">kx</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;ij&quot;</span><span class="p">)</span>
+    <span class="n">Kz</span><span class="p">,</span> <span class="n">Ky</span><span class="p">,</span> <span class="n">Kx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">kz</span><span class="p">,</span> <span class="n">ky</span><span class="p">,</span> <span class="n">kx</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
     <span class="n">k2</span> <span class="o">=</span> <span class="n">Kz</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Ky</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Kx</span><span class="o">**</span><span class="mi">2</span>
 
     <span class="c1"># Phase shift</span>
@@ -960,7 +1201,7 @@
                 <code>data1</code>
             </td>
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -976,7 +1217,7 @@
                 <code>data2</code>
             </td>
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1016,34 +1257,34 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/synth_cryo_em/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">173</span>
-<span class="normal">174</span>
-<span class="normal">175</span>
-<span class="normal">176</span>
-<span class="normal">177</span>
-<span class="normal">178</span>
-<span class="normal">179</span>
-<span class="normal">180</span>
-<span class="normal">181</span>
-<span class="normal">182</span>
-<span class="normal">183</span>
-<span class="normal">184</span>
-<span class="normal">185</span>
-<span class="normal">186</span>
-<span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
-<span class="normal">191</span>
-<span class="normal">192</span>
-<span class="normal">193</span>
-<span class="normal">194</span>
-<span class="normal">195</span>
-<span class="normal">196</span>
-<span class="normal">197</span>
-<span class="normal">198</span>
-<span class="normal">199</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_ccc</span><span class="p">(</span><span class="n">data1</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">data2</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_ccc</span><span class="p">(</span><span class="n">data1</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">data2</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute the Cross-Correlation Coefficient (CCC) between two 3D maps.</span>
 
 <span class="sd">    Args:</span>
@@ -1052,9 +1293,9 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: The Pearson cross-correlation coefficient between the two maps.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">data1</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">data2</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Maps have different shapes: </span><span class="si">{</span><span class="n">data1</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">data2</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Maps have different shapes: </span><span class="si">{</span><span class="n">data1</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">data2</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Flatten and convert to float64 for precision</span>
     <span class="n">d1</span> <span class="o">=</span> <span class="n">data1</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
@@ -1157,7 +1398,9 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, use atomic B-factors for local resolution. Defaults to False.</p>
+                <p>If True, add the atomic B-factors (including anisotropic
+ones) to the global resolution blur, giving local resolution. If False, only the
+resolution blur is applied. Defaults to False.</p>
               </div>
             </td>
             <td>
@@ -1182,6 +1425,7 @@
           </tr>
       </tbody>
     </table>
+        <p>Only the first model of a multi-model file is used.</p>
 
 
     <p><span class="doc-section-title">Returns:</span></p>
@@ -1200,8 +1444,8 @@
             <td>
               <div class="doc-md-description">
                 <p>A tuple containing:
-- numpy.ndarray: The 3D density grid.
-- numpy.ndarray: The origin coordinate of the map.</p>
+- gemmi.FloatGrid: The 3D density grid. <code>np.array(grid)</code> is indexed (x, y, z).
+- numpy.ndarray: The (x, y, z) origin coordinate of the map.</p>
               </div>
             </td>
           </tr>
@@ -1312,39 +1556,49 @@
 <span class="normal">107</span>
 <span class="normal">108</span>
 <span class="normal">109</span>
-<span class="normal">110</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">generate_density_map</span><span class="p">(</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">generate_density_map</span><span class="p">(</span>
     <span class="n">input_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">grid_spacing</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">use_bfactors</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">gemmi</span><span class="o">.</span><span class="n">FloatGrid</span><span class="p">,</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate a density map from an atomic model file (PDB, mmCIF, BCIF) using gemmi.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        input_path (str): Path to the input structure file.</span>
 <span class="sd">        resolution (float): Target resolution in Angstroms.</span>
 <span class="sd">        grid_spacing (float, optional): Grid spacing (pixel size) in Angstroms. Defaults to resolution / 3.0.</span>
-<span class="sd">        use_bfactors (bool, optional): If True, use atomic B-factors for local resolution. Defaults to False.</span>
+<span class="sd">        use_bfactors (bool, optional): If True, add the atomic B-factors (including anisotropic</span>
+<span class="sd">            ones) to the global resolution blur, giving local resolution. If False, only the</span>
+<span class="sd">            resolution blur is applied. Defaults to False.</span>
 <span class="sd">        margin (float, optional): Margin around the structure in Angstroms. Defaults to resolution * 2.0.</span>
+
+<span class="sd">    Only the first model of a multi-model file is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: A tuple containing:</span>
-<span class="sd">            - numpy.ndarray: The 3D density grid.</span>
-<span class="sd">            - numpy.ndarray: The origin coordinate of the map.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">            - gemmi.FloatGrid: The 3D density grid. ``np.array(grid)`` is indexed (x, y, z).</span>
+<span class="sd">            - numpy.ndarray: The (x, y, z) origin coordinate of the map.</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">resolution</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Resolution must be positive, got </span><span class="si">{</span><span class="n">resolution</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Resolution must be positive, got </span><span class="si">{</span><span class="n">resolution</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">grid_spacing</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">grid_spacing</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Grid spacing must be positive, got </span><span class="si">{</span><span class="n">grid_spacing</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Grid spacing must be positive, got </span><span class="si">{</span><span class="n">grid_spacing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">margin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">margin</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Margin must be non-negative, got </span><span class="si">{</span><span class="n">margin</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Margin must be non-negative, got </span><span class="si">{</span><span class="n">margin</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">st</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="n">input_path</span><span class="p">)</span>
     <span class="c1"># If grid_spacing is not provided, use a rule of thumb (resolution / 3 or 4)</span>
     <span class="k">if</span> <span class="n">grid_spacing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">grid_spacing</span> <span class="o">=</span> <span class="n">resolution</span> <span class="o">/</span> <span class="mf">3.0</span>
+
+    <span class="c1"># Only the first model is drawn, so only it may determine the box</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">st</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">st</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="c1"># Get all atomic positions</span>
     <span class="n">positions_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1355,7 +1609,7 @@
                     <span class="n">positions_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atom</span><span class="o">.</span><span class="n">pos</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">positions_list</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;No atoms found in structure&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No atoms found in structure"</span><span class="p">)</span>
 
     <span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">positions_list</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">margin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1367,7 +1621,7 @@
 
     <span class="n">st_shifted</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
     <span class="c1"># Ensure spacegroup is P1 for the synthetic box to avoid incorrect symmetry applications</span>
-    <span class="n">st_shifted</span><span class="o">.</span><span class="n">spacegroup_hm</span> <span class="o">=</span> <span class="s2">&quot;P1&quot;</span>
+    <span class="n">st_shifted</span><span class="o">.</span><span class="n">spacegroup_hm</span> <span class="o">=</span> <span class="s2">"P1"</span>
     <span class="n">cell</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">UnitCell</span><span class="p">(</span><span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">size</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
     <span class="n">st_shifted</span><span class="o">.</span><span class="n">cell</span> <span class="o">=</span> <span class="n">cell</span>
 
@@ -1390,24 +1644,18 @@
     <span class="c1"># Initialize grid</span>
     <span class="n">calc</span><span class="o">.</span><span class="n">set_grid_cell_and_spacegroup</span><span class="p">(</span><span class="n">st_shifted</span><span class="p">)</span>
 
-    <span class="c1"># If use_bfactors is True, we use the atomic B-factors.</span>
-    <span class="c1"># Gemmi&#39;s DensityCalculatorE uses atomic B-factors by default</span>
-    <span class="c1"># when calling put_model_density_on_grid.</span>
-    <span class="c1"># However, we can add a constant &quot;base&quot; blur to represent resolution.</span>
-    <span class="c1"># resolution (d) relates to B-factor roughly by B = 8 * pi^2 * (d/2)^2 = 2 * pi^2 * d^2</span>
-    <span class="c1"># But gemmi also uses d_min as a cutoff.</span>
+    <span class="c1"># Global blur representing the target resolution (common heuristic: B = 8 * d^2).</span>
+    <span class="c1"># Gemmi adds this to each atom's own B-factor. d_min alone only affects grid sampling.</span>
+    <span class="n">calc</span><span class="o">.</span><span class="n">blur</span> <span class="o">=</span> <span class="mf">8.0</span> <span class="o">*</span> <span class="n">resolution</span><span class="o">**</span><span class="mi">2</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">use_bfactors</span><span class="p">:</span>
-        <span class="c1"># If not using B-factors, we set them all to 0 and use a global blur</span>
-        <span class="c1"># equivalent to the target resolution.</span>
+        <span class="c1"># Discard isotropic and anisotropic atomic B-factors, leaving only the global blur.</span>
         <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">st_shifted</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">chain</span> <span class="ow">in</span> <span class="n">model</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">residue</span> <span class="ow">in</span> <span class="n">chain</span><span class="p">:</span>
                     <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">residue</span><span class="p">:</span>
                         <span class="n">atom</span><span class="o">.</span><span class="n">b_iso</span> <span class="o">=</span> <span class="mf">0.0</span>
-        <span class="c1"># Set a global blur to match the target resolution</span>
-        <span class="c1"># A common heuristic is B = 8 * res^2 for synthetic maps</span>
-        <span class="n">calc</span><span class="o">.</span><span class="n">blur</span> <span class="o">=</span> <span class="mf">8.0</span> <span class="o">*</span> <span class="n">resolution</span><span class="o">**</span><span class="mi">2</span>
+                        <span class="n">atom</span><span class="o">.</span><span class="n">aniso</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">SMat33f</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
     <span class="n">calc</span><span class="o">.</span><span class="n">initialize_grid</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">st_shifted</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -1423,8 +1671,148 @@
 <div class="doc doc-object doc-function">
 
 
+<h3 id="synth_cryo_em.core.molecular_mask" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">molecular_mask</span><span class="p">(</span><span class="n">density</span><span class="p">,</span> <span class="n">density_fraction</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Mask the molecule as the densest voxels holding a given fraction of the total density.</p>
+<p>Unlike a whole-box average, the result does not depend on the amount of empty padding.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>density</code>
+            </td>
+            <td>
+                  <code>ndarray</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Clean density map, before CTF and noise.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>density_fraction</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fraction of positive density to enclose. Defaults to 0.95.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.bool_">bool_</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>numpy.ndarray: Boolean mask with the same shape as the input.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/synth_cryo_em/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">molecular_mask</span><span class="p">(</span>
+    <span class="n">density</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">density_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mask the molecule as the densest voxels holding a given fraction of the total density.</span>
+
+<span class="sd">    Unlike a whole-box average, the result does not depend on the amount of empty padding.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        density (numpy.ndarray): Clean density map, before CTF and noise.</span>
+<span class="sd">        density_fraction (float, optional): Fraction of positive density to enclose. Defaults to 0.95.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        numpy.ndarray: Boolean mask with the same shape as the input.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">density_fraction</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Density fraction must be in (0, 1], got </span><span class="si">{</span><span class="n">density_fraction</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">positive</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">density</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">descending</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">positive</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="kc">None</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">cumulative</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">descending</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cumulative</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Cannot mask a map without positive density"</span><span class="p">)</span>
+    <span class="n">cutoff</span> <span class="o">=</span> <span class="n">descending</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">cumulative</span><span class="p">,</span> <span class="n">density_fraction</span> <span class="o">*</span> <span class="n">cumulative</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">((</span><span class="n">positive</span> <span class="o">&gt;=</span> <span class="n">cutoff</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">positive</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="synth_cryo_em.core.save_mrc" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">save_mrc</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">output_path</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span></code>
+            <code class="highlight language-python"><span class="n">save_mrc</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">output_path</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">axis_order</span><span class="o">=</span><span class="s1">'xyz'</span><span class="p">)</span></code>
 
 </h3>
 
@@ -1432,6 +1820,8 @@
     <div class="doc doc-contents ">
 
         <p>Save numpy array to an MRC file.</p>
+<p>MRC files store arrays as (z, y, x). Gemmi grids are (x, y, z), so by default the array
+is transposed on writing.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1450,7 +1840,7 @@
                 <code>data</code>
             </td>
             <td>
-                  <code><span title="numpy.ndarray">ndarray</span></code>
+                  <code>ndarray</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1509,54 +1899,96 @@
                   <code>(1, 1, 1)</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>axis_order</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Index order of <code>data</code>. Use "xyz" for maps from
+<code>generate_density_map</code> and "zyx" for arrays read with mrcfile. <code>origin</code> and
+<code>spacing</code> are always (x, y, z). Defaults to "xyz".</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;xyz&#39;</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/synth_cryo_em/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">201</span>
-<span class="normal">202</span>
-<span class="normal">203</span>
-<span class="normal">204</span>
-<span class="normal">205</span>
-<span class="normal">206</span>
-<span class="normal">207</span>
-<span class="normal">208</span>
-<span class="normal">209</span>
-<span class="normal">210</span>
-<span class="normal">211</span>
-<span class="normal">212</span>
-<span class="normal">213</span>
-<span class="normal">214</span>
-<span class="normal">215</span>
-<span class="normal">216</span>
-<span class="normal">217</span>
-<span class="normal">218</span>
-<span class="normal">219</span>
-<span class="normal">220</span>
-<span class="normal">221</span>
-<span class="normal">222</span>
-<span class="normal">223</span>
-<span class="normal">224</span>
-<span class="normal">225</span>
-<span class="normal">226</span>
-<span class="normal">227</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_mrc</span><span class="p">(</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_mrc</span><span class="p">(</span>
     <span class="n">data</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">origin</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
     <span class="n">spacing</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">axis_order</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"zyx"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"xyz"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Save numpy array to an MRC file.</span>
+
+<span class="sd">    MRC files store arrays as (z, y, x). Gemmi grids are (x, y, z), so by default the array</span>
+<span class="sd">    is transposed on writing.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data (numpy.ndarray): The 3D density map to save.</span>
 <span class="sd">        output_path (str): Path to the output MRC file.</span>
 <span class="sd">        origin (tuple, optional): The origin coordinates (x, y, z). Defaults to (0, 0, 0).</span>
 <span class="sd">        spacing (tuple, optional): The voxel size in Angstroms (x, y, z). Defaults to (1, 1, 1).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Convert origin and spacing to 1D arrays for easier indexing if they aren&#39;t already</span>
+<span class="sd">        axis_order (str, optional): Index order of `data`. Use "xyz" for maps from</span>
+<span class="sd">            `generate_density_map` and "zyx" for arrays read with mrcfile. `origin` and</span>
+<span class="sd">            `spacing` are always (x, y, z). Defaults to "xyz".</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">axis_order</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"zyx"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"axis_order must be 'xyz' or 'zyx', got </span><span class="si">{</span><span class="n">axis_order</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">axis_order</span> <span class="o">==</span> <span class="s2">"xyz"</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="c1"># Convert origin and spacing to 1D arrays for easier indexing if they aren't already</span>
     <span class="n">origin_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">origin</span><span class="p">)</span>
     <span class="n">spacing_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">spacing</span><span class="p">)</span>
 
@@ -1632,7 +2064,8 @@ arguments and coordinates the voxelization, CTF physics, and noise simulation.</
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/synth_cryo_em/cli.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 8</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 7</span>
+<span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
@@ -1694,20 +2127,22 @@ arguments and coordinates the voxelization, CTF physics, and noise simulation.</
 <span class="normal">67</span>
 <span class="normal">68</span>
 <span class="normal">69</span>
-<span class="normal">70</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">&quot;input_path&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">&quot;output_path&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">())</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--resolution&quot;</span><span class="p">,</span> <span class="s2">&quot;-r&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Resolution in Angstroms&quot;</span><span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--spacing&quot;</span><span class="p">,</span> <span class="s2">&quot;-s&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Grid spacing in Angstroms&quot;</span><span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--snr&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Signal-to-noise ratio&quot;</span><span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--defocus&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Defocus in micrometers&quot;</span><span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--voltage&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">300.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Acceleration voltage in kV&quot;</span><span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--cs&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">2.7</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Spherical aberration in mm&quot;</span><span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--bfactor&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Envelope B-factor&quot;</span><span class="p">)</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">"input_path"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">"output_path"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">())</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--resolution"</span><span class="p">,</span> <span class="s2">"-r"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Resolution in Angstroms"</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--spacing"</span><span class="p">,</span> <span class="s2">"-s"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Grid spacing in Angstroms"</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--snr"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Signal-to-noise ratio within the molecule"</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--defocus"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Defocus in micrometers"</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--voltage"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">300.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Acceleration voltage in kV"</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--cs"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">2.7</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Spherical aberration in mm"</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--bfactor"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Envelope B-factor"</span><span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;--bfactors/--no-bfactors&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Use atomic B-factors for local resolution&quot;</span>
+    <span class="s2">"--bfactors/--no-bfactors"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Add atomic B-factors to the resolution blur"</span>
 <span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--apply-physics/--no-physics&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Apply CTF effects&quot;</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--apply-physics/--no-physics"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Apply CTF effects"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span>
     <span class="n">input_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -1721,14 +2156,14 @@ arguments and coordinates the voxelization, CTF physics, and noise simulation.</
     <span class="n">bfactors</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="n">apply_physics</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate a synthetic Cryo-EM map from an atomic model (PDB, mmCIF, or BCIF).</span>
 
 <span class="sd">    This function acts as the CLI entrypoint for map generation. It parses</span>
 <span class="sd">    arguments and coordinates the voxelization, CTF physics, and noise simulation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Generating map for </span><span class="si">{</span><span class="n">input_path</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">resolution</span><span class="si">}</span><span class="s2">A resolution...&quot;</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Generating map for </span><span class="si">{</span><span class="n">input_path</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">resolution</span><span class="si">}</span><span class="s2">A resolution..."</span><span class="p">)</span>
 
         <span class="n">grid</span><span class="p">,</span> <span class="n">origin</span> <span class="o">=</span> <span class="n">generate_density_map</span><span class="p">(</span>
             <span class="n">input_path</span><span class="p">,</span> <span class="n">resolution</span><span class="p">,</span> <span class="n">grid_spacing</span><span class="o">=</span><span class="n">spacing</span><span class="p">,</span> <span class="n">use_bfactors</span><span class="o">=</span><span class="n">bfactors</span>
@@ -1736,26 +2171,29 @@ arguments and coordinates the voxelization, CTF physics, and noise simulation.</
 
         <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
+        <span class="c1"># The mask comes from the clean density, before the CTF spreads the signal</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">molecular_mask</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">if</span> <span class="n">snr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+
         <span class="c1"># Voxel size is from the unit cell</span>
         <span class="n">uc</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">unit_cell</span>
         <span class="n">vox_size</span> <span class="o">=</span> <span class="p">(</span><span class="n">uc</span><span class="o">.</span><span class="n">a</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">nu</span><span class="p">,</span> <span class="n">uc</span><span class="o">.</span><span class="n">b</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">nv</span><span class="p">,</span> <span class="n">uc</span><span class="o">.</span><span class="n">c</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">nw</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">apply_physics</span><span class="p">:</span>
             <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Applying CTF (defocus=</span><span class="si">{</span><span class="n">defocus</span><span class="si">}</span><span class="s2">um, voltage=</span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">kV, B-factor=</span><span class="si">{</span><span class="n">bfactor</span><span class="si">}</span><span class="s2">)...&quot;</span>
+                <span class="sa">f</span><span class="s2">"Applying CTF (defocus=</span><span class="si">{</span><span class="n">defocus</span><span class="si">}</span><span class="s2">um, voltage=</span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">kV, B-factor=</span><span class="si">{</span><span class="n">bfactor</span><span class="si">}</span><span class="s2">)..."</span>
             <span class="p">)</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">apply_ctf</span><span class="p">(</span>
                 <span class="n">data</span><span class="p">,</span> <span class="n">vox_size</span><span class="p">,</span> <span class="n">defoc</span><span class="o">=</span><span class="n">defocus</span><span class="p">,</span> <span class="n">cs</span><span class="o">=</span><span class="n">cs</span><span class="p">,</span> <span class="n">voltage</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span> <span class="n">b_factor</span><span class="o">=</span><span class="n">bfactor</span>
             <span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">snr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Adding Gaussian noise (SNR=</span><span class="si">{</span><span class="n">snr</span><span class="si">}</span><span class="s2">)...&quot;</span><span class="p">)</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">add_gaussian_noise</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">snr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">snr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Adding Gaussian noise (SNR=</span><span class="si">{</span><span class="n">snr</span><span class="si">}</span><span class="s2">)..."</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">add_noise</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">snr</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
 
         <span class="n">save_mrc</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">output_path</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="n">origin</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="n">vox_size</span><span class="p">)</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Saved synthetic map to </span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved synthetic map to </span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">err</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">err</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">raise</span> <span class="n">click</span><span class="o">.</span><span class="n">Abort</span><span class="p">()</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -1847,29 +2285,29 @@ arguments and coordinates the voxelization, CTF physics, and noise simulation.</
 <span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_and_report_fsc</span><span class="p">(</span>
     <span class="n">freqs</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fsc</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">ccc</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Report FSC and CCC results to the console and optionally to a file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overall Cross-Correlation Coefficient (CCC): </span><span class="si">{</span><span class="n">ccc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">FSC Summary:&quot;</span><span class="p">)</span>
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Resolution (A)&#39;</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;FSC&#39;</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Overall Cross-Correlation Coefficient (CCC): </span><span class="si">{</span><span class="n">ccc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">FSC Summary:"</span><span class="p">)</span>
+    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Resolution (A)'</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">'FSC'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
     <span class="c1"># Ensure step is at least 1</span>
     <span class="n">step</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">freqs</span><span class="p">)</span> <span class="o">//</span> <span class="mi">10</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">freqs</span><span class="p">),</span> <span class="n">step</span><span class="p">):</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">freqs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">freqs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">)</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">res</span><span class="si">:</span><span class="s2">&lt;15.2f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">fsc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;10.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">freqs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">freqs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">res</span><span class="si">:</span><span class="s2">&lt;15.2f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">fsc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;10.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Find 0.5 and 0.143 crossings</span>
     <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.143</span><span class="p">]:</span>
         <span class="n">cross_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">fsc</span> <span class="o">&lt;</span> <span class="n">val</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cross_idx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">res</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">freqs</span><span class="p">[</span><span class="n">cross_idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
-            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">FSC=</span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2"> crossing at </span><span class="si">{</span><span class="n">res</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Angstroms&quot;</span><span class="p">)</span>
+            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">FSC=</span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2"> crossing at </span><span class="si">{</span><span class="n">res</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Angstroms"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">output</span><span class="p">:</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">freqs</span><span class="p">,</span> <span class="n">fsc</span><span class="p">)),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s2">&quot;frequency,fsc&quot;</span><span class="p">)</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">FSC data saved to </span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">freqs</span><span class="p">,</span> <span class="n">fsc</span><span class="p">)),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s2">"frequency,fsc"</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">FSC data saved to </span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1917,29 +2355,61 @@ MRC maps, verifies their dimensions, and computes correlation metrics.</p>
 <span class="normal">57</span>
 <span class="normal">58</span>
 <span class="normal">59</span>
-<span class="normal">60</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">&quot;map1_path&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">&quot;map2_path&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--output&quot;</span><span class="p">,</span> <span class="s2">&quot;-o&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Path to save FSC data (CSV)&quot;</span><span class="p">)</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">"map1_path"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">"map2_path"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"--output"</span><span class="p">,</span> <span class="s2">"-o"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Path to save FSC data (CSV)"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">map1_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">map2_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compare two Cryo-EM maps using Fourier Shell Correlation (FSC) and CCC.</span>
 
 <span class="sd">    This function acts as the CLI entrypoint for map validation. It loads two</span>
 <span class="sd">    MRC maps, verifies their dimensions, and computes correlation metrics.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">mrcfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">map1_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">m1</span><span class="p">,</span> <span class="n">mrcfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">map2_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">m2</span><span class="p">:</span>
             <span class="n">data1</span> <span class="o">=</span> <span class="n">m1</span><span class="o">.</span><span class="n">data</span>
             <span class="n">data2</span> <span class="o">=</span> <span class="n">m2</span><span class="o">.</span><span class="n">data</span>
-            <span class="n">voxel_size</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">m1</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">m1</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+            <span class="n">voxel_size</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">m1</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">z</span><span class="p">),</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">m1</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">y</span><span class="p">),</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">m1</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">voxel_size2</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">z</span><span class="p">),</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">y</span><span class="p">),</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">voxel_size</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">voxel_size</span> <span class="o">+</span> <span class="n">voxel_size2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Both maps must have a positive voxel size in their headers"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">voxel_size</span><span class="p">,</span> <span class="n">voxel_size2</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Maps have different voxel sizes (z, y, x): </span><span class="si">{</span><span class="n">voxel_size</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">voxel_size2</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
 
         <span class="n">ccc</span> <span class="o">=</span> <span class="n">compute_ccc</span><span class="p">(</span><span class="n">data1</span><span class="p">,</span> <span class="n">data2</span><span class="p">)</span>
         <span class="n">freqs</span><span class="p">,</span> <span class="n">fsc</span> <span class="o">=</span> <span class="n">compute_fsc</span><span class="p">(</span><span class="n">data1</span><span class="p">,</span> <span class="n">data2</span><span class="p">,</span> <span class="n">voxel_size</span><span class="p">)</span>
 
         <span class="n">compute_and_report_fsc</span><span class="p">(</span><span class="n">freqs</span><span class="p">,</span> <span class="n">fsc</span><span class="p">,</span> <span class="n">ccc</span><span class="p">,</span> <span class="n">output</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">err</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">err</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">raise</span> <span class="n">click</span><span class="o">.</span><span class="n">Abort</span><span class="p">()</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2003,10 +2473,10 @@ MRC maps, verifies their dimensions, and computes correlation metrics.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       
